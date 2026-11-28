@@ -63,6 +63,7 @@
               {{ soft_serve_container_network }}
           register: soft_serve_network_deletion_result
           changed_when: soft_serve_container_network in soft_serve_network_deletion_result.stdout
+          failed_when: soft_serve_network_deletion_result.rc != 0 and 'not found' not in soft_serve_network_deletion_result.stderr
 
 - name: Check existence of Soft Serve local data path
   ansible.builtin.stat:
