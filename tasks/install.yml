@@ -88,6 +88,9 @@
     mode: "0644"
   register: soft_serve_systemd_service_result
 
+- name: Determine whether Soft Serve container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Soft Serve needs a restart
   ansible.builtin.set_fact:
     soft_serve_restart_necessary: >-
@@ -98,4 +101,5 @@
         or soft_serve_network_creation_result_ansible_module.changed | default(false)
         or soft_serve_network_creation_result_command.changed | default(false)
         or soft_serve_systemd_service_result.changed | default(false)
+        or soft_serve_container_stale | bool
       }}
