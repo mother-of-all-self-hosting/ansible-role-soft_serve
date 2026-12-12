@@ -33,6 +33,13 @@
     - soft_serve_environment_variables_soft_serve_ssh_public_url
     - soft_serve_environment_variables_soft_serve_initial_admin_keys
 
+- name: Fail if Soft Serve architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ soft_serve_architecture }}`) which is not currently supported.
+      This Soft Serve role also does not support self-building yet, so it's not possible to make use of it.
+  when: "soft_serve_architecture not in ['amd64', 'arm32', 'arm64']"
+
 - name: Fail if Soft Serve database type is invalid
   ansible.builtin.fail:
     msg: >-
